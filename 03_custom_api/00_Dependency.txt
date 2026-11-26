@@ -1,0 +1,9 @@
+# Dependencies
+All the required Dependencies have been mentioned in the requirements file for reference.
+
+# For reference I'm sharing some specific steps that I have followed:
+Step 1 : Creating a separate directory for the application.
+Step 2 : Creating a virutal environment first using following commnad 'py -m venv <.venv>'
+Step 3 : Creating the App.py file where the backend lives inside the Flask environment.
+Step 4 : Creating a simple application revolving around setting up routes for different sections of the the website, here drinks.
+         where we have performed all the GET/POST/PUT/PATCH/DELETE operation is performed one after the another.
