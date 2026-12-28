@@ -32,5 +32,27 @@ def index():
 def get_drinks():
     # This function is associated with the '/drinks' route and will be executed when a GET request is made to this endpoint.
     # It returns a JSON response containing a list of drinks.
-    drinks = ['Coke', 'Pepsi', 'Sprite', 'Fanta']
-    return jsonify(drinks)
+    drinks = Drink.query.all()
+    return jsonify([{'id': drink.id, 'name': drink.name, 'description': drink.description} for drink in drinks])
+
+def create_drink(name, description):
+    # This function is used to create a new drink entry in the database.
+    # It takes the name and description of the drink as parameters, creates a new Drink object, adds it to the database session, and commits the changes to the database.
+    new_drink = Drink(name=name, description=description)
+    db.session.add(new_drink)
+    db.session.commit()
+    return new_drink
+
+def get_drink_by_id(drink_id):
+    # This function retrieves a drink from the database based on its ID.
+    # It queries the Drink table for a drink with the specified ID and returns the corresponding Drink object if found, or None if not found.
+    return Drink.query.get(drink_id)
+
+# Now we want that if user enters the drink name and description in the request body, then we will create a new drink entry in the database.
+@app.route('/drinks', methods=['POST'])
+def add_drink():
+    data = request.get_json()
+    name = data.get('name')
+    description = data.get('description')
+    new_drink = create_drink(name, description)
+    return jsonify({'id': new_drink.id, 'name': new_drink.name, 'description': new_drink.description}), 201
